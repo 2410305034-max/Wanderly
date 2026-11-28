@@ -1,0 +1,67 @@
+ASSESSMENT 1 - FRONTEND DEPLOYMENT ON VERCEL
+Project: Wanderly (React + Vite, responsive travel-discovery frontend)
+Project folder: assessment1
+
+LOCAL CHECK (already verified)
+  npm install
+  npm run build          -> production output in dist/
+  npm run preview        -> local preview at http://localhost:4173
+
+1. CREATE A PUBLIC GITHUB REPOSITORY
+  - Log in to the GitHub account that should own the project.
+  - Create a NEW PUBLIC repository, for example: wanderly-frontend.
+  - Do NOT initialise it with a README if you plan to push this whole folder.
+  - Copy the repository URL (https://github.com/<owner>/<repo>.git).
+
+2. PUSH THE CODE
+  Open PowerShell inside this folder and run:
+
+    cd assessment1
+    git init
+    git add .
+    git commit -m "Add responsive Wanderly frontend"
+    git branch -M main
+    git remote add origin https://github.com/<owner>/<repo>.git
+    git push -u origin main
+
+  If a remote already exists, replace the remote line with:
+    git remote set-url origin https://github.com/<owner>/<repo>.git
+
+  node_modules and dist are ignored via .gitignore and are not uploaded.
+
+3. IMPORT INTO VERCEL
+  - Go to vercel.com and choose "Sign Up / Log In with GitHub".
+  - Authorise Vercel for the GitHub account that owns the repository.
+  - Click "Add New..." > "Project" and import wanderly-frontend.
+  - Configure the project:
+      Framework preset: Vite
+      Root directory: ./
+      Build command: npm run build
+      Output directory: dist
+      Install command: npm install
+    (Vercel normally detects these automatically for Vite.)
+  - Click "Deploy" and wait for the build to finish (about 1 minute).
+
+4. IF THE BUILD FAILS
+  - Check the build log in the Vercel deployment page.
+  - Confirm package.json contains the build script and react/react-dom dependencies.
+  - Confirm Output directory is exactly: dist
+  - Fix the issue, commit and push again; Vercel redeploys automatically.
+
+5. VERIFY THE LIVE SITE
+  - Open the Vercel deployment URL (for example https://wanderly-frontend-xxx.vercel.app).
+  - Check on desktop and mobile: navigation menu, theme toggle, destination filters,
+    search, save-heart buttons, trip detail dialog, testimonial arrows and newsletter form.
+  - Confirm the URL loads without sign-in (publicly accessible).
+
+6. SUBMIT
+  - Copy the Vercel live URL and the public GitHub repository URL.
+  - Regenerate the PDF with the real links:
+
+    python assessment1\submission\make_pdf.py "GITHUB_URL" "VERCEL_URL"
+
+  - Output file:
+    assessment1\submission\Assessment1_Frontend_Deployment.pdf
+
+  The PDF now contains placeholder text for both links. Replace it by running the
+  command above after deployment, or send the two links here and it will be regenerated.
