@@ -84,6 +84,40 @@ Wanderly/
 
 Generated folders such as `node_modules/` and `dist/`, along with `submission/*.pdf`, are ignored by Git and are not part of the source tree above.
 
+### Frontend Flow
+
+```text
+index.html
+  │  loads /src/main.jsx
+  ▼
+src/main.jsx
+  │  creates React root and renders <App /> inside StrictMode
+  ▼
+src/App.jsx
+  │  owns theme, category, query, visible count, selected trip, scroll state
+  ├── Header.jsx ......... navigation, menu, theme, scroll progress
+  ├── Hero.jsx ........... hero copy and destination search
+  ├── Destinations.jsx ... category chips, cards, save hearts, show more
+  ├── DestinationDialog .. trip detail modal and local confirmation
+  ├── Features.jsx ....... why-Wanderly cards and statistics
+  ├── Testimonials.jsx ... rotating story carousel
+  ├── Newsletter.jsx ..... client-side email validation
+  └── Footer.jsx ......... links, social links, copyright
+```
+
+Data stays inside the frontend: `src/data/destinations.js` supplies the trip catalog and testimonials, while `src/styles.css` styles every section. There is no routing library and no backend in this repository.
+
+### What Each Area Owns
+
+| Area | Files | Responsibility |
+| --- | --- | --- |
+| Entry point | `index.html`, `src/main.jsx` | HTML shell, fonts, favicon, and React mount. |
+| State and layout | `src/App.jsx` | Shared UI state and page composition. |
+| Sections | `src/components/*.jsx` | Reusable visible sections of the landing page. |
+| Static content | `src/data/destinations.js` | Trips, categories, and sample testimonials. |
+| Styling | `src/styles.css` | Theme tokens, responsive grids, animations, and focus states. |
+| Local submission helper | `submission/make_pdf.py` | Generates a one-page PDF with the submission links. |
+
 ### Important Files and Folders
 
 | Path | Purpose |
